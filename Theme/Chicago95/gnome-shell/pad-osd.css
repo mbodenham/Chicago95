@@ -1,0 +1,33 @@
+/* Chicago95 Pad OSD stylesheet for GNOME Shell 50 */
+.Leader {
+  stroke-width: 0.5;
+  stroke: #000000;
+  fill: none;
+}
+
+.Button {
+  stroke-width: 0.5;
+  stroke: #000000;
+  fill: #c0c0c0;
+}
+
+.Ring {
+  stroke-width: 0.5;
+  stroke: #000000;
+  fill: none;
+}
+
+.Label {
+  stroke: none;
+  stroke-width: 0.1;
+  font-size: 0.1;
+  fill: #000000;
+  text-anchor: middle;
+}
+
+.TouchStrip,
+.TouchRing {
+  stroke-width: 0.1;
+  stroke: #000000;
+  fill: #ffffff;
+}

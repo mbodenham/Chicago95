@@ -481,6 +481,18 @@ treeexpander {
       box-shadow: none;
       border-radius: 0; }
 
+    .navigation-sidebar > row:selected label,
+    .navigation-sidebar > row:selected image,
+    .navigation-sidebar > child:selected label,
+    .navigation-sidebar > child:selected image,
+    .navigation-sidebar > flowboxchild:selected label,
+    .navigation-sidebar > flowboxchild:selected image,
+    row:selected label,
+    row:selected image {
+      color: @selected_fg_color;
+      -gtk-icon-shadow: none;
+      text-shadow: none; }
+
     .navigation-sidebar > row:focus:focus-visible,
     .navigation-sidebar > child:focus:focus-visible,
     .navigation-sidebar > flowboxchild:focus:focus-visible {

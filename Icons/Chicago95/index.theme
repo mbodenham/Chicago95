@@ -2,6 +2,7 @@
 Name=Chicago95
 Comment=Enhanced Classic95 icon theme for XFCE.
 Example=folder
+Inherits=Adwaita,hicolor
 
 FollowsColorScheme=true
 

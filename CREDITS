@@ -2,3 +2,36 @@
 Grassmunk 4/2016
 AdrianoML 12/2016
 EMH-Mark-I 4/2017
+
+[GNOME 50 Fork — Additional Credits & Sources]
+Upstream Repository:
+  Chicago95 by grassmunk & contributors (GPL-3.0+/MIT)
+  https://github.com/grassmunk/Chicago95
+
+GTK 3.24, GTK 4.22 / Libadwaita 1.9 & Icon Theme:
+  Based directly on upstream Chicago95 (Theme/Chicago95/gtk-3.0,
+  Theme/Chicago95/gtk-4.0, Icons/Chicago95).
+  - GTK 3/4 authors noted in upstream headers: Grassmunk, AdrianoML, EMH-Mark-I
+  - Icon theme inherits fallback symbolic icons from:
+    * Adwaita Icon Theme (LGPL-3.0+ / CC-BY-SA-3.0)
+      https://gitlab.gnome.org/GNOME/adwaita-icon-theme
+    * hicolor-icon-theme (GPL-2.0+)
+      https://www.freedesktop.org/wiki/Software/icon-theme/
+
+GNOME Shell 50 Theme (Theme/Chicago95/gnome-shell/):
+  Rebuilt for GNOME Shell 50 using Chicago95's Windows 95 palette and assets.
+  - Selector reference: GNOME Shell default theme (LGPL-2.1+ / GPL-2.0+)
+    Copyright Red Hat, Inc. & GNOME Shell contributors
+    https://gitlab.gnome.org/GNOME/gnome-shell
+  - Original 2019 Chicago95 gnome-shell theme prior notices:
+    * Red Hat, Inc. (2009, 2015)
+    * Intel Corporation — Mx data/style/default.css (2009)
+    * Christian Medel (Elbullazul), Offensive Security — Kali Linux (2018)
+
+GNOME Shell Extension Used for Loading Shell Themes:
+  User Themes / user-theme-x (optional runtime dependency)
+  https://extensions.gnome.org/extension/19/user-themes/
+  https://github.com/tuberry/user-theme-x
+
+Fork Maintainer:
+  mbodenham (https://github.com/mbodenham/Chicago95)

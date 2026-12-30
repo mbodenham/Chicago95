@@ -125,70 +125,87 @@ headerbar,
   headerbar button,
   headerbar menubutton,
   headerbar splitbutton > button {
-    /* Adwaita gives every headerbar child a 6px vertical margin so it floats in a tall bar.
-       At 22px there is no room to float. The bevels themselves come from gtk-widgets.css. */
-    margin-top: 0;
-    margin-bottom: 0; }
-  /* Flat buttons in the titlebar MUST restate their foreground here, and this is the
-     highest-visibility rule in the file. gtk-widgets.css gives button.flat no face and
-     @button_text_color (#000000) text, which is right on the window grey and illegible on
-     the #000080 titlebar - measured black-on-navy on a live GtkHeaderBar. Nearly every
-     button in a modern GNOME header carries .flat (the hamburger, back, search and view
-     toggles), so this is what stops a libadwaita app shipping an unreadable title bar.
-     The colour has to be repeated on the children because GTK does not inherit `color`
-     past a node that declares its own, and AdwButtonContent adds another two levels.
-     Only the resting state is white: :hover and :active in gtk-widgets.css give the button
-     the grey raised face, at which point black is correct again and takes over. */
+    /* Keep compact Win95 headerbar height with 2px breathing room. */
+    margin-top: 2px;
+    margin-bottom: 2px; }
+  /* Give flat headerbar buttons (back/forward, menu, search, overflow) a crisp raised
+     Win95 grey face so they stay legible in both normal and disabled states instead of
+     blending into the #000080 titlebar. */
   headerbar button.flat,
+  headerbar menubutton > button.flat,
+  headerbar menubutton.flat > button,
+  headerbar splitbutton > button.flat,
+  headerbar splitbutton.flat > button,
+  headerbar splitbutton.flat > menubutton > button,
+  .titlebar button.flat {
+    background-color: @button_bg_color;
+    background-image: none;
+    color: @button_text_color;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 0;
+    border-top-color: @border_bright;
+    border-left-color: @border_bright;
+    border-right-color: @border_dark;
+    border-bottom-color: @border_dark;
+    box-shadow: inset 1px 1px @border_light, inset -1px -1px @border_shade;
+    -gtk-icon-shadow: none;
+    text-shadow: none;
+    min-height: 18px;
+    min-width: 18px;
+    padding: 0 3px; }
   headerbar button.flat > label,
   headerbar button.flat > image,
   headerbar button.flat > box > label,
   headerbar button.flat > box > image,
   headerbar button.flat > buttoncontent > box > label,
   headerbar button.flat > buttoncontent > box > image,
-  headerbar menubutton > button.flat,
   headerbar menubutton > button.flat > image,
   headerbar menubutton > button.flat > arrow,
-  headerbar menubutton.flat > button,
   headerbar menubutton.flat > button > image,
   headerbar menubutton.flat > button > arrow,
-  headerbar splitbutton > button.flat,
   headerbar splitbutton > button.flat > label,
-  headerbar splitbutton.flat > button,
   headerbar splitbutton.flat > button > label,
-  headerbar splitbutton.flat > menubutton > button,
   headerbar splitbutton.flat > menubutton > button > arrow,
-  .titlebar button.flat,
   .titlebar button.flat > label,
   .titlebar button.flat > image {
-    color: @window_title_text_color;
+    color: @button_text_color;
     -gtk-icon-shadow: none;
     text-shadow: none; }
-    /* Once the flat button has taken the grey hover/pressed face, its glyph goes back to
-       black or it disappears into the bevel. */
     headerbar button.flat:hover,
     headerbar button.flat:hover > label,
     headerbar button.flat:hover > image,
-    headerbar button.flat:active,
-    headerbar button.flat:active > label,
-    headerbar button.flat:active > image,
-    headerbar button.flat:checked,
-    headerbar button.flat:checked > label,
-    headerbar button.flat:checked > image,
     headerbar menubutton > button.flat:hover,
     headerbar menubutton > button.flat:hover > image,
-    headerbar menubutton > button.flat:checked,
-    headerbar menubutton > button.flat:checked > image,
     headerbar menubutton.flat > button:hover,
     headerbar menubutton.flat > button:hover > image,
     headerbar menubutton.flat > button:hover > arrow,
-    headerbar menubutton.flat > button:checked,
-    headerbar menubutton.flat > button:checked > image,
-    headerbar menubutton.flat > button:checked > arrow,
     headerbar splitbutton.flat > button:hover,
     headerbar splitbutton.flat > button:hover > label {
+      background-color: @button_bg_color;
       color: @button_text_color; }
-    /* Backdrop follows the title label to inactivetitletext. */
+    headerbar button.flat:active,
+    headerbar button.flat:checked,
+    headerbar menubutton > button.flat:active,
+    headerbar menubutton > button.flat:checked,
+    headerbar menubutton.flat > button:active,
+    headerbar menubutton.flat > button:checked {
+      border-top-color: @border_dark;
+      border-left-color: @border_dark;
+      border-right-color: @border_bright;
+      border-bottom-color: @border_bright;
+      box-shadow: inset 1px 1px @border_shade;
+      background-color: @button_bg_color;
+      color: @button_text_color; }
+    headerbar button.flat:active > label,
+    headerbar button.flat:active > image,
+    headerbar button.flat:checked > label,
+    headerbar button.flat:checked > image,
+    headerbar menubutton > button.flat:checked > image,
+    headerbar menubutton.flat > button:checked > image,
+    headerbar menubutton.flat > button:checked > arrow {
+      color: @button_text_color; }
+    /* Backdrop keeps raised grey button face with black glyphs, matching Win95. */
     window:backdrop headerbar button.flat,
     window:backdrop headerbar button.flat > label,
     window:backdrop headerbar button.flat > image,
@@ -199,23 +216,34 @@ headerbar,
     headerbar:backdrop button.flat,
     headerbar:backdrop button.flat > label,
     headerbar:backdrop button.flat > image {
-      color: @inactive_title_text_color; }
-    /* A disabled flat headerbar button cannot use the white #ffffff emboss - it is the
-       same colour as the resting glyph - so it dims towards the inactive title grey
-       instead and drops the shadow. */
+      background-color: @button_bg_color;
+      color: @button_text_color; }
+    /* Disabled flat headerbar buttons keep the raised grey face with classic Win95
+       embossed #808080 glyph + #ffffff shadow. */
     headerbar button.flat:disabled,
+    headerbar menubutton.flat > button:disabled,
+    headerbar menubutton > button.flat:disabled,
+    headerbar splitbutton.flat > button:disabled {
+      background-color: @button_bg_color;
+      color: @disabled_font;
+      border-top-color: @border_bright;
+      border-left-color: @border_bright;
+      border-right-color: @border_dark;
+      border-bottom-color: @border_dark;
+      box-shadow: inset 1px 1px @border_light, inset -1px -1px @border_shade;
+      text-shadow: 1px 1px 0 @disabled_font_shadow;
+      -gtk-icon-shadow: 1px 1px @disabled_font_shadow;
+      -gtk-icon-filter: none; }
     headerbar button.flat:disabled > label,
     headerbar button.flat:disabled > image,
-    headerbar menubutton.flat > button:disabled,
     headerbar menubutton.flat > button:disabled > image,
     headerbar menubutton.flat > button:disabled > arrow,
     headerbar menubutton > button.flat:disabled > arrow,
-    headerbar splitbutton.flat > button:disabled,
     headerbar splitbutton.flat > button:disabled > label {
-      color: @inactive_title_text_color;
-      text-shadow: none;
-      -gtk-icon-shadow: none;
-      -gtk-icon-filter: opacity(0.5); }
+      color: @disabled_font;
+      text-shadow: 1px 1px 0 @disabled_font_shadow;
+      -gtk-icon-shadow: 1px 1px @disabled_font_shadow;
+      -gtk-icon-filter: none; }
   headerbar .title,
   headerbar windowtitle > .title,
   windowtitle > .title {

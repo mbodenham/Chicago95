@@ -71,4 +71,14 @@ There are multiple ways to set up Chicago95, including an automated installer. [
 ### Code and license
 License: GPL-3.0+/MIT
 
+### GNOME 50 Fork Attribution & Links
+This fork ([mbodenham/Chicago95](https://github.com/mbodenham/Chicago95)) builds on upstream [grassmunk/Chicago95](https://github.com/grassmunk/Chicago95) (GPL-3.0+/MIT) with updates for **GNOME Shell 50**, **GTK 4.22 / Libadwaita 1.9** fixes, and icon fallback inheritance.
+
+See [CREDITS](CREDITS) for full attributions, including:
+- **[Chicago95](https://github.com/grassmunk/Chicago95)** — Grassmunk, AdrianoML, EMH-Mark-I & contributors (GPL-3.0+/MIT)
+- **[GNOME Shell](https://gitlab.gnome.org/GNOME/gnome-shell)** — CSS selector reference for GNOME Shell 50 (LGPL-2.1+ / GPL-2.0+)
+- **[Adwaita Icon Theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme)** — fallback symbolic icons via `Inherits=Adwaita,hicolor` (LGPL-3.0+ / CC-BY-SA-3.0)
+- **[hicolor-icon-theme](https://www.freedesktop.org/wiki/Software/icon-theme/)** — standard icon theme fallback (GPL-2.0+)
+- **[User Themes](https://extensions.gnome.org/extension/19/user-themes/)** / **[user-theme-x](https://github.com/tuberry/user-theme-x)** — GNOME Shell theme loader extensions
+
 [obs-repo]: https://software.opensuse.org//download.html?project=home%3Abgstack15%3AChicago95&package=chicago95-theme-all
